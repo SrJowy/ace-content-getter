@@ -4,6 +4,7 @@ Combina contenido M3U base con streams personalizados
 """
 
 from typing import List, Dict
+from urllib.parse import urlsplit, urlunsplit
 from app.utils.logger import get_logger
 from app.utils.constants import M3U_HEADER, CHANNEL_CATEGORIES
 
@@ -85,6 +86,33 @@ class M3UGenerator:
             Contenido con IPs reemplazadas
         """
         return content.replace(old_ip, new_ip)
+
+    def apply_port_replacement(self, content: str, path: str, new_port: int) -> str:
+        """Actualiza el puerto de las URLs M3U que usan la ruta indicada."""
+        updated_lines = []
+        for line in content.splitlines(keepends=True):
+            line_content = line.rstrip('\r\n')
+            line_ending = line[len(line_content):]
+            try:
+                parsed_url = urlsplit(line_content)
+                if parsed_url.scheme not in ('http', 'https') or parsed_url.path != path:
+                    updated_lines.append(line)
+                    continue
+
+                authority = parsed_url.netloc
+                user_info, separator, host_port = authority.rpartition('@')
+                host = parsed_url.hostname
+                if host is None:
+                    updated_lines.append(line)
+                    continue
+                if ':' in host:
+                    host = f'[{host}]'
+                netloc = f'{user_info}{separator if separator else ""}{host}:{new_port}'
+                updated_lines.append(urlunsplit(parsed_url._replace(netloc=netloc)) + line_ending)
+            except ValueError:
+                updated_lines.append(line)
+
+        return ''.join(updated_lines)
     
     @staticmethod
     def generate_with_categories(acestream_links: List[Dict[str, str]]) -> str:

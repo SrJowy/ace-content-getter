@@ -155,10 +155,20 @@ class CacheUpdater:
                 self.old_ip,
                 self.new_ip
             )
+            modified_content = self.m3u_generator.apply_port_replacement(
+                modified_content,
+                '/ace/getstream',
+                8088,
+            )
             away_content = self.m3u_generator.apply_ip_replacement(
                 combined_content,
                 self.old_ip,
                 self.away_ip
+            )
+            away_content = self.m3u_generator.apply_port_replacement(
+                away_content,
+                '/ace/getstream',
+                8088,
             )
             
             # Guardar en caché
