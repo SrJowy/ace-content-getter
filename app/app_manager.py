@@ -100,7 +100,7 @@ class AppManager:
         
         self.scheduler.add_job(
             func=self.cache_updater.update,
-            trigger=IntervalTrigger(hours=interval),
+            trigger=IntervalTrigger(minutes=interval),
             id='m3u_update',
             name=f'Actualización de caché M3U ({source})',
             replace_existing=True

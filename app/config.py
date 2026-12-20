@@ -23,9 +23,9 @@ OLD_IP = os.getenv('OLD_IP', '127.0.0.1')
 NEW_IP = os.getenv('NEW_IP', '192.168.1.151')
 AWAY_IP = os.getenv('AWAY_IP', '100.80.52.89')
 
-# Intervalos de actualización (en horas)
-UPDATE_INTERVAL = int(os.getenv('UPDATE_INTERVAL', 12))  # Modo online
-PARSER_UPDATE_INTERVAL = int(os.getenv('PARSER_UPDATE_INTERVAL', 6))  # Modo parser
+# Intervalos de actualización (en minutos)
+UPDATE_INTERVAL = int(os.getenv('UPDATE_INTERVAL', 15))  # Modo online
+PARSER_UPDATE_INTERVAL = int(os.getenv('PARSER_UPDATE_INTERVAL', 15))  # Modo parser
 
 # Directorio de datos
 DATA_DIR = os.getenv('DATA_DIR', str(PROJECT_ROOT / 'data'))
